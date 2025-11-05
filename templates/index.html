@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи и посты</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav {
+            margin-bottom: 30px;
+        }
+        .nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-right: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background-color: #0056b3;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #555;
+        }
+        .user-item, .post-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .user-item:last-child, .post-item:last-child {
+            border-bottom: none;
+        }
+        .user-name {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .post-title {
+            font-weight: bold;
+            color: #28a745;
+        }
+        .post-body {
+            color: #666;
+            margin-top: 5px;
+        }
+        .api-link {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Пользователи и посты</h1>
+    
+    <div class="nav">
+        <a href="/create_user">Создать пользователя</a>
+        <a href="/create_post">Создать пост</a>
+        <a href="/swagger/">Swagger API</a>
+    </div>
+    
+    <div class="section">
+        <h2>Пользователи ({{ users|length }})</h2>
+        {% if users %}
+            {% for user in users %}
+            <div class="user-item">
+                <div class="user-name">{{ user.name }}</div>
+                <div>Username: {{ user.username }}</div>
+                <div>Email: {{ user.email }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Пользователи не найдены</p>
+        {% endif %}
+    </div>
+    
+    <div class="section">
+        <h2>Посты ({{ posts|length }})</h2>
+        {% if posts %}
+            {% for post in posts %}
+            <div class="post-item">
+                <div class="post-title">{{ post.title }}</div>
+                <div class="post-body">{{ post.body }}</div>
+                <div style="color: #999; font-size: 0.9em;">User ID: {{ post.user_id }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Посты не найдены</p>
+        {% endif %}
+    </div>
+    
+    <div class="api-link">
+        <strong>API документация:</strong> <a href="/swagger/">Swagger UI</a>
+    </div>
+</body>
+</html>
+
